@@ -176,6 +176,7 @@ points(which.max(MEAN),max(MEAN),col='blue',pch=19)
 #P_m(M=m)=[F_x(X=m)]^k-[F_x(X=m-1)]^k
 
 for (x in 0:100){
+  VEC=numeric(nhits+1)
   CR=0.01*x
   CD=P-2*CR
   for (n in 0:nhits) {
