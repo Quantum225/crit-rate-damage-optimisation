@@ -26,3 +26,5 @@ Can be spun multiple times, and you keep only the best result
 How much probability should you sacrifice to increase prize size, if your goal is to maximize the best prize across limited tries?
 
 This project answers that.
+
+(Mathematically, this models maximizing the expected maximum order statistic $\mathbb{E}[\max_{1 \le k \le N} S_k]$ subject to a linear stat budget, where each attempt $S_k$ is a weighted sum of Bernoulli random variables.)
