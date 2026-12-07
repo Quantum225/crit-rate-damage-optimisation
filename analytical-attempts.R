@@ -292,42 +292,6 @@ rbinom(nhits,1,CR)
 MEAN[68]
 
 
-~~(WIP)~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-#Now let's consider a case, where you cannot choose your stat allocation freely, but you are
-#allowed to pick between two already built stat allocation, now considering the ATK stat
-#assume every hit scale directly proportionally with attack, and we want to maximise
-#crit fishing damage
-
-#stat parameters:
-CD=3.30
-CR=0.697
-ATK=2637
-
-#code parameters:
-ntries=3
-nsim=1000
-scale=c()
-#Add the scaling of each hit in a rotation into this vector
-
-#initialise
-TRIES=numeric(ntries)
-SIM=numeric(nsim)
-nhits=length(scale)
-
-for (n in 1:nsim){
-  for (a in 1:ntries) {
-    TRIES[a]=sum((rbinom(nhits,1,CR)*CD+1)*scale*ATK)
-  }
-  SIM[n]=max(TRIES)
-}
-
-mean(SIM)
-
-
-
-#c(0.3145,rep(0.2338,2),rep(0.2550,3),rep(0.1242,20),rep(0.2423,4)) basic attack chain
-
-
 
 
 
